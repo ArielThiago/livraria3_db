@@ -1,0 +1,143 @@
+body{
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+    margin-top: 20px;
+    text-align: center;
+    font-size: 36px;
+}
+
+h2 {
+    color: #333;
+    margin-bottom: 5%;
+    margin-top: 20px;
+    text-align: center;
+    font-size: 28px;
+}
+
+p{
+    color: #555;
+    font-size: 18px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+#btnVoltar {
+    width: 10%;
+    height: 40px;
+    margin-left: 10px;
+    padding: 5px 10px;
+    color: white;
+    background-color: #dc3545;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#btnVoltar:hover {
+    background-color: #a71d2a;
+}
+
+input[type="text"], input[type="number"] {
+    width: 50%;
+    padding: 8px;
+    margin: 8px 0;
+    box-sizing: border-box;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+}
+
+#btnLabel {
+    width: 10%;
+    height: 40px;
+    margin-left: 10px;
+    padding: 5px 10px;
+    background-color: #ff9411;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#btnLabel:hover {
+    background-color: #cb7001;
+}
+
+#btnCancel {
+    width: 10%;
+    height: 40px;
+    margin-left: 10px;
+    padding: 5px 10px;
+    background-color: #ff769d;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#btnCancel:hover {
+    background-color: #c95878;
+}
+
+#categoria {
+    width: 50%;
+    padding: 8px;
+    margin: 8px 0;
+    box-sizing: border-box;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+table, th, td {
+    border: 1px solid #ddd;
+}
+
+th, td {
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #f2f2f2;
+}
+
+#btnEdit {
+    width: 70px;
+    height: 30px;
+    margin-right: 5px;
+    padding: 5px 10px;
+    background-color: #ff9411;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#btnEdit:hover {
+    background-color: #cb7001;
+}
+
+#btnDelete {
+    width: 70px;
+    height: 30px;
+    margin-right: 5px;
+    padding: 5px 10px;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#btnDelete:hover {
+    background-color: #a71d2a;
+}

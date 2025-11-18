@@ -1,0 +1,637 @@
+CASOS DE TESTE DE SOFTWARE
+
+Sistema de Controle de Estoque - Livraria BookStore
+
+================================
+
+SUMÁRIO
+
+================================
+
+1. Casos de Teste de Autenticação
+
+2. Casos de Teste de Cadastro de Livros
+
+3. Casos de Teste de Gestão de Estoque
+
+4. Ferramentas e Ambiente de Teste
+
+================================
+
+1. CASOS DE TESTE DE AUTENTICAÇÃO
+
+================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CT01 - Login com credenciais válidas
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pré-condição:
+
+- Usuário cadastrado no banco (ana@livraria.com / admin123)
+
+Passos:
+
+  1. Acessar http://localhost:3000
+
+  2. Inserir email: ana@livraria.com
+
+  3. Inserir senha: admin123
+
+  4. Clicar em "Entrar"
+
+Resultado Esperado:
+
+  - Redirecionar para página principal
+
+  - Exibir mensagem "Bem-vindo(a), Ana Silva!"
+
+  - Exibir cargo "Gerente"
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CT02 - Login com email inválido
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pré-condição:
+
+- Nenhuma
+
+Passos:
+
+  1. Acessar http://localhost:3000
+
+  2. Inserir email: usuario@inexistente.com
+
+  3. Inserir senha: qualquersenha
+
+  4. Clicar em "Entrar"
+
+Resultado Esperado:
+
+  - Permanecer na página de login
+
+  - Exibir mensagem de erro: "Email ou senha incorretos"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CT03 - Login com senha incorreta
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pré-condição:
+
+- Usuário cadastrado no banco
+
+Passos:
+
+  1. Acessar http://localhost:3000
+
+  2. Inserir email: ana@livraria.com
+
+  3. Inserir senha: senhaerrada
+
+  4. Clicar em "Entrar"
+
+Resultado Esperado:
+
+  - Permanecer na página de login
+
+  - Exibir mensagem de erro: "Email ou senha incorretos"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CT04 - Login com campos vazios
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pré-condição: 
+
+- Nenhuma
+
+  1. Acessar http://localhost:3000
+
+  2. Inserir email: nenhum
+
+  3. Inserir senha: nenhum
+
+  4. Clicar em "Entrar"
+
+Resultado Esperado: 
+
+  - Permanecer na página de login
+
+  - Exibir mensagem: "Preencha este campo." apontando o campo não preenchido
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CT05 - Logout do sistema
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pré-condição:
+
+- Usuário cadastrado no banco (ana@livraria.com / admin123)
+
+Passos:   
+
+  1. Acessar http://localhost:3000
+
+  2. Inserir email: ana@livraria.com
+
+  3. Inserir senha: admin123
+
+  4. Clicar em "Entrar"
+
+  5. Na tela principal clicar em "Sair"
+
+Resultado Esperado: 
+
+  - Voltar a tela de login
+
+
+
+================================
+
+2. CASOS DE TESTE DE CADASTRO DE LIVROS
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CT06 - Cadastrar novo livro com todos os campos
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pré-condição:
+
+- Usuário cadastrado no banco (ana@livraria.com / admin123)
+
+- Usuário logado
+
+Passos:
+
+  1. Acessar "Cadastro de Livros"
+
+  2. Preencher todos os campos:
+
+     - Título: "Dom Casmurro"
+
+     - Autor: "Machado de Assis"
+
+     - Editora: "Ática"
+
+     - Categoria: "Ficção"
+
+     - Preço: 35.00
+
+     - Quantidade: 20
+
+     - Estoque Mínimo: 5
+
+  3. Clicar em "Salvar"
+
+Resultado Esperado:
+
+  - Exibir mensagem "Livro cadastrado com sucesso!"
+
+  - Livro aparecer na tabela de listagem
+
+  - Formulário ser limpo
+
+Exemplo fornecido:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CT07 - Tentar cadastrar livro sem campos obrigatórios
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pré-condição: 
+
+- Usuário cadastrado no banco (ana@livraria.com / admin123)
+
+- Usuário logado
+
+Passos:
+
+  1. Acessar "Cadastro de Livros"
+
+  2. Deixar campos obrigatórios vazios
+
+  3. Clicar em "Salvar"
+
+Resultado Esperado:
+
+  - Exibir alerta: "Preencha todos os campos obrigatórios (*)"
+
+  - Não salvar no banco de dados
+
+  - Permanecer na mesma página
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CT08 - Listar todos os livros
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pré-condição: 
+
+- Usuário cadastrado no banco (ana@livraria.com / admin123)
+
+- Usuário logado
+
+Passos:
+
+  1. Acessar "Cadastro de Livros"
+
+
+Resultado Esperado:
+
+  - Exibir tela de Cadastro de Livros
+
+  - istar todos os livros em ordem alfabética na tabela
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CT09 - Buscar livro por título
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pré-condição: 
+
+- Usuário cadastrado no banco (ana@livraria.com / admin123)
+
+- Usuário logado
+
+- Livro "1984" cadastrado
+
+Passos:
+
+  1. Acessar "Cadastro de Livros"
+
+  2. Escreva o nome de um livro listado, como "1984"
+
+  3. clicar em "Buscar"
+
+
+Resultado Esperado:
+
+  - Exibir apenas o livro "1984" na tabela
+
+  - Exibir informações do livro "1984", como Id, Título, Autor, Categoria, Preço, Quantidade, Estoque Mínimo e Ações
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CT10 - Buscar livro por autor
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pré-condição: 
+
+- Usuário cadastrado no banco (ana@livraria.com / admin123)
+
+- Usuário logado
+
+Passos:
+
+  1. Acessar "Cadastro de Livros"
+
+  2. Escreva o nome de um autor listado, como "George Orwell"
+
+  3. Clicar em "Buscar"
+
+
+Resultado Esperado:
+
+  - Exibir apenas os livros do autor "George Orwell" na tabela, "1984" e "Revolução dos Bichos"
+
+  - Exibir informações do livro "1984" e "Revolução dos Bichos", como Id, Título, Autor, Categoria, Preço, Quantidade, Estoque Mínimo e Ações
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CT11 - Editar livro existente
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pré-condição: 
+
+- Usuário cadastrado no banco (ana@livraria.com / admin123)
+
+- Usuário logado
+
+- Livro "1984" cadastrado
+
+Passos:
+
+  1. Acessar "Cadastro de Livros"
+
+  2. No livro "1984", clique em "Editar" na coluna "Ações" dentro da tabela
+
+  3. Editar a lacuna Título para de "1984" para "1988"
+
+  4. No fim da página, no canto inferior esquerdo clique em "Salvar"
+
+
+Resultado Esperado:
+
+  - Exibir mensagem "Livro atualizado com sucesso"
+
+  - A tabela atualizara o campo Título da obra "1984" para "1988"
+
+  - Formulário ser limpo
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CT12 - Excluir livro
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pré-condição: 
+
+- Usuário cadastrado no banco (ana@livraria.com / admin123)
+
+- Usuário logado
+
+Passos:
+
+  1. Acessar "Cadastro de Livros"
+
+  2. No livro "1984" clique em "Excluir" na coluna "Ações" dentro da tabela
+
+  3. Clique na opção "OK" na mensagem "Deseja realmente excluir este livro?"
+
+
+Resultado Esperado:
+
+  - A página Cadastro de Livros deve atualizar e remover o livro "1984" da tabela
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CT13 - Cancelar edição de livro
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pré-condição: 
+
+- Usuário cadastrado no banco (ana@livraria.com / admin123)
+
+- Usuário logado
+
+- Livro "1984" cadastrado
+
+Passos:
+
+  1. Acessar "Cadastro de Livros"
+
+  2. No livro "1984", clique em "Editar" na coluna "Ações" dentro da tabela
+
+  3. No fim da página, no canto inferior esquerdo clique em "Cancelar"
+
+
+Resultado Esperado:
+
+  - As lacunas preenchidas com as informações do livro ficarão em branco
+
+
+================================
+
+3. CASOS DE TESTE DE GESTÃO DE ESTOQUE
+
+================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CT14 - Registrar compra de livro (entrada no estoque)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pré-condição:
+
+  - Usuário cadastrado no banco (ana@livraria.com / admin123)
+
+  - Usuário logado
+
+  - Livro "1984" cadastrado com quantidade atual = 25
+
+Passos:
+
+  1. Acessar "Gestão de Estoque"
+
+  2. Clicar em "Selecionar" no livro "1984"
+
+  3. Selecionar tipo: "Compra"
+
+  4. Inserir quantidade: 15
+
+  5. Inserir data atual: 2025-11-18
+
+  6. Clicar em "Registrar Movimentação"
+
+Resultado Esperado:
+
+  - Exibir mensagem "Movimentação registrada com sucesso!"
+
+  - Quantidade do livro atualizar para 40 (25 + 15)
+
+  - Movimentação registrada na tabela movimentacoes
+
+  - Formulário ser limpo
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CT15 - Registrar venda de livro (saída sem alerta)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pré-condição:
+
+  - Usuário cadastrado no banco (ana@livraria.com / admin123)
+
+  - Usuário logado
+
+  - Livro "1984" cadastrado com quantidade atual = 25
+
+Passos:
+
+  1. Acessar "Gestão de Estoque"
+
+  2. Clicar em "Selecionar" no livro "1984"
+
+  3. Selecionar tipo: "Venda"
+
+  4. Inserir quantidade: 5
+
+  5. Inserir data atual: 2025-11-18
+
+  6. Clicar em "Registrar Movimentação"
+
+Resultado Esperado:
+
+  - Exibir mensagem "Movimentação registrada com sucesso!"
+
+  - Quantidade do livro atualizar para 20 (25 - 5)
+
+  - Movimentação registrada na tabela movimentacoes
+
+  - Formulário ser limpo
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CT16 - Registrar venda que deixa estoque abaixo do mínimo
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pré-condição:
+
+  - Usuário cadastrado no banco (ana@livraria.com / admin123)
+
+  - Usuário logado
+
+  - Livro "1984" cadastrado com quantidade atual = 25
+
+Passos:
+
+  1. Acessar "Gestão de Estoque"
+
+  2. Clicar em "Selecionar" no livro "1984"
+
+  3. Selecionar tipo: "Venda"
+
+  4. Inserir quantidade: 23
+
+  5. Inserir data atual: 2025-11-18
+
+  6. Clicar em "Registrar Movimentação"
+
+Resultado Esperado:
+
+  - Exibir mensagem "Movimentação registrada com sucesso!"
+
+  - Exibir mensagem "Alerta: Estoque abaixo do mínimo!"
+
+  - Quantidade do livro atualizar para 2 (25 - 23)
+
+  - Movimentação registrada na tabela movimentacoes
+
+  - A tabela do livro "1984" aparecerá vermelha, indicando quantidade abaixo do estoque mínimo
+
+  - Formulário ser limpo
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CT17 - Visualizar livros em ordem alfabética
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pré-condição:
+
+  - Usuário cadastrado no banco (ana@livraria.com / admin123)
+
+  - Usuário logado
+
+Passos:
+
+  1. Acessar "Gestão de Estoque"
+
+Resultado Esperado:
+
+  - Exibição da tabela de estoque já em ordem alfabética
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CT18 - Visualizar destaque de livro com estoque baixo
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pré-condição:
+
+  - Usuário cadastrado no banco (ana@livraria.com / admin123)
+
+  - Usuário logado
+
+  - Livro "1984" cadastrado com quantidade atual = 25
+
+Passos:
+
+  1. Acessar "Gestão de Estoque"
+
+  2. Clicar em "Selecionar" no livro "1984"
+
+  3. Selecionar tipo: "Venda"
+
+  4. Inserir quantidade: 22
+
+  5. Inserir data atual: 2025-11-18
+
+  6. Clicar em "Registrar Movimentação"
+
+  7. Clicar no botão "Voltar" para ir a tela principal
+
+  8. Clicar no botão "Cadastro de Livros"
+  
+  9. Escrever na barra de pesquisa "3"
+
+Resultado Esperado:
+
+  - Exibir mensagem "Movimentação registrada com sucesso!"
+
+  - Exibir mensagem "Alerta: Estoque abaixo do mínimo!"
+
+  - Quantidade do livro atualizar para 3 (25 - 22)
+
+  - Movimentação registrada na tabela movimentacoes
+
+  - A tabela do livro "1984" aparecerá vermelha, indicando quantidade abaixo do estoque mínimo
+
+  - Formulário ser limpo
+
+
+  - A tabela de cadastro de livros contará com apenas "1984" com estoque de 3 livros 
+
+  - A linha do livro "1984" aparecerá vermelha (indicando estoque baixo)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CT19 - Tentar registrar movimentação sem selecionar livro
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pré-condição:
+
+  - Usuário cadastrado no banco (ana@livraria.com / admin123)
+
+  - Usuário logado
+
+  - Livro "1984" cadastrado
+
+Passos:
+
+  1. Acessar "Gestão de Estoque"
+
+  2. Selecionar tipo: "Venda"
+
+  3. Inserir quantidade: 22
+
+  4. Inserir data atual: 2025-11-18
+
+  5. Clicar em "Registrar Movimentação"
+
+Resultado Esperado:
+
+  - Você não consegue selecionar nenhum tipo de configuração da mavimentação de livros
+
+  - Todos os botões ficam bloqueados
+
+
+================================
+
+4. FERRAMENTAS E AMBIENTE DE TESTE
+
+================================
+
+- Utilização da ferramenta para ambiente de testes Insomnia ( v12.0.0) – Funcionalidade CRUD
+
+- Utilização do modo "Inspecionar" ou tecla "R12" para visualização de problemas e estrutura do HTML

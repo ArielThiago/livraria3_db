@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/style_principal.css">
+    <title>Sistema Livraria - Principal</title>
+  </head>
+  <body>
+    <h1>Sistema de Controle de Estoque</h1>
+    <h2>Livraria BookStore</h2>
+
+    <p>Bem-vindo(a), <strong id="nomeFuncionario"></strong>!</p>
+    <p>Cargo: <strong id="cargoFuncionario"></strong></p>
+    <p>Email: <strong id="emailFuncionario"></strong></p>
+
+    <nav>
+      <button onclick="irParaCadastro()">Cadastro de Livros</button>
+      <button onclick="irParaEstoque()">Gestão de Estoque</button>
+      <button id="btnLogout" onclick="fazerLogout()">Sair</button>
+    </nav>
+
+    <script>
+      // Função para verificar sessão
+      async function verificarSessao() {
+        // Fazer GET em /api/auth/sessao
+        const response = await fetch("/api/auth/sessao");
+        if (!response.ok) {
+          window.location.href = "login.html";
+          return;
+        }
+        const data = await response.json();
+        if (!data.funcionario) {
+          window.location.href = "login.html";
+          return;
+        }
+        document.getElementById("nomeFuncionario").textContent = data.funcionario.nome;
+        document.getElementById("cargoFuncionario").textContent = data.funcionario.cargo;
+        document.getElementById("emailFuncionario").textContent = data.funcionario.email;
+
+    }
+
+      function irParaCadastro() {
+        // Redirecionar para cadastro-livros.html
+        window.location.href = "cadastro-livros.html";
+      }
+
+      function irParaEstoque() {
+        // Redirecionar para gestao-estoque.html
+        window.location.href = "gestao-estoque.html";
+      }
+
+      async function fazerLogout() {
+        // Fazer POST em /api/auth/logout
+        await fetch("/api/auth/logout", { method: "POST" });
+        window.location.href = "login.html";
+      }
+
+      // Chamar verificarSessao ao carregar a página
+      verificarSessao();
+    </script>
+
+  </body>
+</html>

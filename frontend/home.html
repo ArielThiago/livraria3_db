@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+  <head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="style.css">
+
+    <title>Login - Sistema Livraria</title>
+
+  </head>
+
+  <body>
+
+    <h1>Sistema de Controle de Estoque</h1>
+
+    <h2>Você está logado como:</h2>
+
+    <div id="userData">
+
+      <!-- função GetUserData - recuperar dados -->
+
+    </div>
+
+    <script>
+      async function GetUserData() {
+          try {
+              const response = await fetch('/api/auth/sessao');
+              if (response.ok) {
+                  const data = await response.json();
+                  const userDataDiv = document.getElementById('userData');
+                  userDataDiv.innerHTML = `
+                      <p><strong>Nome:</strong> ${data.funcionario.nome}</p>
+                      <p><strong>Email:</strong> ${data.funcionario.email}</p>
+                      <p><strong>Cargo:</strong> ${data.funcionario.cargo}</p>
+                  `;
+              } else {
+                  console.error('Erro ao obter dados do usuário');
+              }
+          } catch (error) {
+              console.error('Erro na requisição:', error);
+          }
+      }
+
+      // Chamar a função para obter e exibir os dados do usuário ao carregar a página
+      window.onload = GetUserData;
+    </script>
+
+  </body>
+
+</html>

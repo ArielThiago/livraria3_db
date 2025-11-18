@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cadastro de Livros</title>
+    <link rel="stylesheet" href="css/style_cadastro.css">
+  </head>
+  <body>
+    <h1>Cadastro de Livros</h1>
+
+    <button id="btnVoltar" onclick="window.location.href='/principal.html'">Voltar</button>
+    <br /><br />
+
+    <!-- Campo de busca -->
+    <div>
+      <label>Buscar Livro:</label>
+      <input type="text" id="campoBusca" placeholder="Título, Autor ou Quantidade no estoque" />
+      <button id="btnLabel" onclick="buscarLivros()">Buscar</button>
+      <button id="btnLabel" onclick="carregarLivros()">Limpar Busca</button>
+    </div>
+    <br />
+
+    <!-- Tabela de livros -->
+    <table border="1">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Título</th>
+          <th>Autor</th>
+          <th>Editora</th>
+          <th>Categoria</th>
+          <th>Preço</th>
+          <th>Quantidade</th>
+          <th>Estoque Mínimo</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="tabelaLivros">
+        <!-- Linhas serão inseridas dinamicamente -->
+      </tbody>
+    </table>
+
+    <br />
+    <h2 id="tituloForm">Novo Livro</h2>
+
+    <!-- Formulário -->
+    <form id="formLivro">
+      <input type="hidden" id="livroId" />
+
+      <label>Título:</label><br />
+      <input type="text" id="titulo" required /><br /><br />
+
+      <label>Autor:</label><br />
+      <input type="text" id="autor" required /><br /><br />
+
+      <label>Editora:</label><br />
+      <input type="text" id="editora" required /><br /><br />
+
+      <label>Categoria:</label><br />
+      <select id="categoria" required>
+        <option value="">Selecione...</option>
+        <option value="Ficção">Ficção</option>
+        <option value="Não-Ficção">Não-Ficção</option>
+        <option value="Fantasia">Fantasia</option>
+        <option value="Técnico">Técnico</option>
+        <option value="Infantil">Infantil</option></select
+      ><br /><br />
+
+      <label>Preço:</label><br />
+      <input type="number" step="0.01" id="preco" required /><br /><br />
+
+      <label>Quantidade:</label><br />
+      <input type="number" id="quantidade" value="0" /><br /><br />
+
+      <label>Estoque Mínimo:</label><br />
+      <input type="number" id="estoque_minimo" required /><br /><br />
+
+      <button id="btnLabel" type="submit">Salvar</button>
+      <button id="btnCancel" type="button" onclick="limparForm()">Cancelar</button>
+    </form>
+
+    <script>
+      let livros = [];
+
+      // Função para carregar todos os livros
+async function carregarLivros() {
+  try {
+    const response = await fetch("/api/livros");
+    if (response.ok) {
+      livros = await response.json();
+      livros.sort((a, b) => a.titulo.localeCompare(b.titulo));
+      renderizarTabela(livros);
+    } else {
+      const erro = await response.json();
+      console.error("Erro do servidor:", erro);
+      alert(`Erro ao carregar livros (${response.status}): ${erro.error || 'Desconhecido'}`);
+    }
+  } catch (e) {
+    console.error("Erro na requisição:", e);
+    alert("Erro ao carregar livros: " + e.message);
+  }
+}
+    
+
+      // Função para renderizar tabela
+
+      function renderizarTabela(listaLivros) {
+        const tbody = document.getElementById("tabelaLivros");
+        tbody.innerHTML = "";
+
+        listaLivros.forEach((livro) => {
+          const tr = document.createElement("tr");
+
+                    // Se quantidade < estoque_minimo, adicionar estilo vermelho
+          const estiloLinha =
+            livro.quantidade < livro.estoque_minimo
+              ? "background-color: #ffcccc;"
+              : "";
+          tr.style = estiloLinha;
+
+
+          tr.innerHTML = `
+                    <td>${livro.id}</td>
+                    <td>${livro.titulo}</td>
+                    <td>${livro.autor}</td>
+                    <td>${livro.editora}</td>
+                    <td>${livro.categoria}</td>
+                    <td>R$ ${parseFloat(livro.preco).toFixed(2)}</td>
+                    <td>${livro.quantidade}</td>
+                    <td>${livro.estoque_minimo}</td>
+                    <td>
+                        <button id="btnEdit" onclick="editarLivro(${
+                          livro.id
+                        })">Editar</button>
+                        <button id="btnDelete" onclick="excluirLivro(${
+                          livro.id
+                        })">Excluir</button>
+                    </td>
+                `;
+          tbody.appendChild(tr);
+        });
+      }
+
+
+      // Função para buscar livros
+      async function buscarLivros() {
+        const termo = document.getElementById("campoBusca").value;
+        // Se termo vazio, carregar todos
+        if (!termo) {
+          carregarLivros();
+          return;
+        }
+        try {
+          const response = await fetch(`/api/livros/buscar?termo=${encodeURIComponent(termo)}`);
+          if (response.ok) {
+            const resultados = await response.json();
+            renderizarTabela(resultados);
+          } else {
+            const erro = await response.json();
+            console.error("Erro do servidor:", erro);
+            alert(`Erro ao buscar livros (${response.status}): ${erro.error || 'Desconhecido'}`);
+          }
+        } catch (e) {
+          console.error("Erro na requisição:", e);
+          alert("Erro ao buscar livros: " + e.message);
+        }
+      }
+
+      // Função submit do formulário
+      document
+        .getElementById("formLivro")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const id = document.getElementById("livroId").value;
+          const dados = {
+            titulo: document.getElementById("titulo").value,
+            autor: document.getElementById("autor").value,
+            editora: document.getElementById("editora").value,
+            categoria: document.getElementById("categoria").value,
+            preco: document.getElementById("preco").value,
+            quantidade: document.getElementById("quantidade").value,
+            estoque_minimo: document.getElementById("estoque_minimo").value,
+          };
+
+          // Validar campos obrigatórios
+
+          if (id) {
+            const response = await fetch(`/api/livros/${id}`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(dados),
+            });
+            if (response.ok) {
+              alert("Livro atualizado com sucesso");
+            } else {
+              alert("Erro ao atualizar livro");
+            }
+          } else {
+            const response = await fetch("/api/livros", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(dados),
+            });
+            if (response.ok) {
+              alert("Livro cadastrado com sucesso");
+            } else {
+              alert("Erro ao cadastrar livro");
+            }
+          }
+          limparForm();
+          carregarLivros();
+        });      // Função para editar livro
+      function editarLivro(id) {
+        // Buscar livro no array 'livros'
+        //  Preencher formulário com dados do livro
+        //  Mudar título do form para "Editar Livro"
+        const livro = livros.find((l) => l.id === id);
+        if (!livro) return;
+        document.getElementById("tituloForm").textContent = "Editar Livro";
+        document.getElementById("livroId").value = livro.id;
+        document.getElementById("titulo").value = livro.titulo;
+        document.getElementById("autor").value = livro.autor;
+        document.getElementById("editora").value = livro.editora;
+        document.getElementById("categoria").value = livro.categoria;
+        document.getElementById("preco").value = livro.preco;
+        document.getElementById("quantidade").value = livro.quantidade;
+        document.getElementById("estoque_minimo").value = livro.estoque_minimo;
+
+    }
+      // Função para excluir livro
+      async function excluirLivro(id) {
+        if (!confirm("Deseja realmente excluir este livro?")) return;
+        await fetch(`/api/livros/${id}`, { method: "DELETE" });
+        carregarLivros();
+        // DELETE em /api/livros/:id
+        // Recarregar lista
+      }
+
+      // Função para limpar formulário
+      function limparForm() {
+        document.getElementById("tituloForm").textContent = "Novo Livro";
+        document.getElementById("formLivro").reset();
+        document.getElementById("livroId").value = "";
+      }
+
+      // Carregar livros ao abrir página
+      carregarLivros();
+    </script>
+  </body>
+</html>

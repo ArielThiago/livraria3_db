@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Gestão de Estoque</title>
+      <link rel="stylesheet" href="css/style_gestao.css">
+  </head>
+  <body>
+    <h1>Gestão de Estoque</h1>
+
+    <button id="btnVoltar" onclick="window.location.href='/principal.html'">Voltar</button>
+    <br /><br />
+
+    <h2>Livros em Ordem Alfabética</h2>
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Título</th>
+          <th>Quantidade Atual</th>
+          <th>Estoque Mínimo</th>
+          <th>Selecionar Título</th>
+        </tr>
+      </thead>
+      <tbody id="tabelaLivros"></tbody>
+    </table>
+
+    <br />
+    <h2>Movimentação de Estoque</h2>
+
+    <form id="formMovimentacao">
+      <p>Livro selecionado: <strong id="livroSelecionado">Nenhum</strong></p>
+      <input type="hidden" id="idLivro" />
+
+      <label>Tipo de Movimentação:</label><br />
+      <input type="radio" name="tipo" value="compra" id="tipoCompra" disabled />
+      <label for="tipoCompra">Compra</label>
+      <input type="radio" name="tipo" value="venda" id="tipoVenda" disabled />
+      <label for="tipoVenda">Venda</label>
+      <br /><br />
+
+      <label>Quantidade:</label><br />
+      <input
+        type="number"
+        id="quantidade"
+        min="1"
+        required
+        disabled
+      /><br /><br />
+
+      <label>Data da Movimentação:</label><br />
+      <input type="date" id="data_movimento" required disabled /><br /><br />
+
+      <button id="btnRegistrar" type="submit" disabled>
+        Registrar Movimentação
+      </button>
+    </form>
+
+    <script>
+      let livros = [];
+
+      // Checar sessão ao carregar a página — redireciona para login se não autenticado
+      async function checarSessao() {
+        try {
+          const r = await fetch('/api/auth/sessao');
+          if (!r.ok) {
+            alert('Você precisa estar logado para acessar a gestão de estoque.');
+            window.location.href = '/login.html';
+            return false;
+          }
+          return true;
+        } catch (e) {
+          console.error('Erro ao verificar sessão:', e);
+          alert('Erro ao verificar sessão. Atualize a página.');
+          return false;
+        }
+      }
+
+      // Preenche a data com hoje para evitar campo vazio
+      function preencherDataHoje() {
+        const hoje = new Date().toISOString().split('T')[0];
+        const el = document.getElementById('data_movimento');
+        if (el) el.value = hoje;
+      }
+
+      async function carregarLivros() {
+        // GET em /api/livros
+        const response = await fetch("/api/livros");
+        if (response.ok) {
+          livros = await response.json();
+          livros.sort((a, b) => a.titulo.localeCompare(b.titulo));
+          renderizarTabela();
+        } else {
+          alert("Erro ao carregar livros");
+        }
+      }
+
+      function renderizarTabela() {
+        const tbody = document.getElementById("tabelaLivros");
+        tbody.innerHTML = "";
+
+        livros.forEach((livro) => {
+          const tr = document.createElement("tr");
+
+          // Se quantidade < estoque_minimo, adicionar estilo vermelho
+          const estiloLinha =
+            livro.quantidade < livro.estoque_minimo
+              ? "background-color: #ffcccc;"
+              : "";
+
+          tr.style = estiloLinha;
+          tr.innerHTML = `
+                    <td>${livro.titulo}</td>
+                    <td>${livro.quantidade}</td>
+                    <td>${livro.estoque_minimo}</td>
+                    <td>
+                        <button onclick="selecionarLivro(${livro.id}, '${livro.titulo}')">
+                            Selecionar
+                        </button>
+                    </td>
+                `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function selecionarLivro(id, titulo) {
+        // Guardar ID do livro
+        document.getElementById("idLivro").value = id;
+        // Exibir título do livro selecionado
+        document.getElementById("livroSelecionado").textContent = titulo;
+        // Habilitar campos do formulário
+        document.getElementById("tipoCompra").disabled = false;
+        document.getElementById("tipoVenda").disabled = false;
+        document.getElementById("quantidade").disabled = false;
+        document.getElementById("data_movimento").disabled = false;
+        document.getElementById("btnRegistrar").disabled = false;
+        // Definir data atual no campo data_movimento
+        const hoje = new Date().toISOString().split("T")[0];
+        document.getElementById("data_movimento").value = hoje;
+      }
+
+      document
+        .getElementById("formMovimentacao")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const id_livro = document.getElementById("idLivro").value;
+          const tipo = document.querySelector('input[name="tipo"]:checked');
+          const quantidade = document.getElementById("quantidade").value;
+          const data_movimento =
+            document.getElementById("data_movimento").value;
+
+          // Validações
+
+          // POST em /api/estoque/movimentacao
+            const response = await fetch("/api/estoque/movimentacao", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                id_livro: parseInt(id_livro),
+                tipo: tipo ? tipo.value : null,
+                quantidade: parseInt(quantidade),
+                data_movimento: data_movimento,
+                }),
+            });
+            if (response.ok) {
+                const data = await response.json();
+                alert("Movimentação registrada com sucesso");
+                if (data.alerta_estoque_baixo) {
+                    alert("Alerta: Estoque abaixo do mínimo!");
+                }
+                // Resetar formulário
+                document.getElementById("formMovimentacao").reset();
+                document.getElementById("livroSelecionado").textContent = "Nenhum";
+                document.getElementById("idLivro").value = "";
+                document.getElementById("tipoCompra").disabled = true;
+                document.getElementById("tipoVenda").disabled = true;
+                document.getElementById("quantidade").disabled = true;
+                document.getElementById("data_movimento").disabled = true;
+                document.getElementById("btnRegistrar").disabled = true;
+                // Recarregar livros
+                carregarLivros();
+            } else {
+                alert("Erro ao registrar movimentação");
+            }
+          // Se houver alerta, exibir alert()
+          // Limpar form e recarregar livros
+        });
+
+      // Carregar ao abrir página: checar sessão, preencher data e carregar livros
+      (async function init() {
+        preencherDataHoje();
+        const ok = await checarSessao();
+        if (ok) carregarLivros();
+      })();
+    </script>
+  </body>
+</html>
